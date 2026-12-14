@@ -49,14 +49,38 @@ mailer/wrangler.toml      Worker config
 
 ## Deploy
 
+**Repository:** https://github.com/eyadshaar/etouchwebstudio
+(public). Every push to `main` deploys through GitHub Actions — the
+workflow versions the assets, checks the pages, deploys the site and
+deploys the mailer Worker. The Cloudflare token lives in the repository as
+an Actions secret, encrypted; it is not in the code and not in any log.
+
+To deploy by hand instead:
+
 ```bash
-export CLOUDFLARE_ACCOUNT_ID="802bc7bcc08691a9c620397cf3241d69"
-export CLOUDFLARE_API_TOKEN="$(security find-generic-password -s cf-acc2 -w)"
-cd ~/projects/etouchwebstudio
-npx wrangler pages deploy . --project-name=etouchwebstudio --branch=main
+./deploy.sh
 ```
 
-`~/projects/.deploy-helper.sh etouchwebstudio` prints the same thing.
+which does the same three steps in the same order. The steps are not
+optional:
+
+| step | what it does |
+|---|---|
+| `version-assets.py` | the CSS and JS filenames carry a hash of their contents |
+| `check-assets.py` | refuses to deploy a stale reference, a missing file, unbalanced markup, or a card outside its grid |
+| `wrangler pages deploy` | the site |
+| `wrangler deploy --config mailer/wrangler.toml` | the mailer Worker, which owns the `send_email` binding |
+
+### Why the versioning matters
+
+`/assets/*` is served `immutable, max-age=31536000`. That is the right
+header for a file whose name changes when its content changes, and the
+wrong one for a file whose name never does. With a fixed name, a changed
+stylesheet is never picked up: the browser keeps last year's copy for a
+year and the deploy looks like it did nothing. So the filename carries
+the hash — `style.d46d9da1b4.css` — and a changed file gets a new URL.
+
+`~/projects/.deploy-helper.sh etouchwebstudio` prints the account details.
 
 ## Status: LIVE ✅
 
