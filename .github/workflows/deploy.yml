@@ -1,0 +1,63 @@
+name: Deploy
+
+# Every push to main deploys the site. The site is a static Pages project
+# with one Worker (the mailer) that owns the send_email binding and a
+# Durable Object namespace - so the Worker is deployed by the API, not by
+# wrangler, or the namespace would be recreated and the mail would break.
+#
+# The secrets are set on the repository:
+#   CLOUDFLARE_API_TOKEN  - Pages + Workers, account 802bc7bcc08691a9c620397cf3241d69
+#
+# The asset versioner runs first, so a changed stylesheet gets a new URL
+# and the browser fetches it. The check then refuses to deploy a page that
+# points at a stale version, references a missing file, has unbalanced
+# markup, or has a card outside its grid.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Version, check and deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Pillow
+        run: pip install --quiet Pillow
+
+      - name: Version the assets
+        run: python3 version-assets.py
+
+      - name: Check the pages and the assets
+        run: python3 check-assets.py
+
+      - name: Deploy the site
+        env:
+          CLOUDFLARE_ACCOUNT_ID: 802bc7bcc08691a9c620397cf3241d69
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        # No untrusted input reaches a shell here: the account id is a
+        # literal and the token is a repository secret, passed through env
+        # rather than interpolated into the command.
+        run: npx --yes wrangler@4 pages deploy . --project-name=etouchwebstudio --branch=main
+
+      - name: Deploy the mailer worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: 802bc7bcc08691a9c620397cf3241d69
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          npx --yes wrangler@4 deploy --config mailer/wrangler.toml
