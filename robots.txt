@@ -1,0 +1,35 @@
+# ETouch Web Studio — https://etouchwebstudio.com
+# Everything is public and crawlable. No admin paths exist.
+
+User-agent: *
+Allow: /
+
+# Well-known crawler paths (AI assistants, data tools)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+Sitemap: https://etouchwebstudio.com/sitemap.xml

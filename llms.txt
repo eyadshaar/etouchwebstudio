@@ -1,0 +1,50 @@
+# ETouch Web Studio
+
+> Web design and web app studio in Houston, Texas. We build fast, conversion-focused websites and web apps for local businesses — fixed scope, fixed price, one to three weeks to launch.
+
+ETouch Web Studio is a website and web application studio based in Houston, Texas, serving local businesses across the greater Houston area and beyond. The studio works as a fixed-price, fixed-scope alternative to traditional agency retainers: every project is quoted in writing before work begins, and the customer owns the domain, code, and content on delivery.
+
+## Services
+
+- **Websites** — marketing sites built for local search and conversion: local SEO foundations, fast mobile-first pages, click-to-call, and a short contact path. Typically one to three weeks.
+- **Web apps** — client portals, booking systems, quote and job dashboards, ordering systems. Real user accounts, role-based permissions, and a proper database. Typically six to twelve weeks.
+- **Redesign and rescue** — diagnosis and repair of existing sites that are slow, broken on mobile, or quietly losing calls and traffic. Sometimes the honest recommendation is a few fixes rather than a rebuild.
+- **Hosting and support** — ongoing monitoring, patching, uptime maintenance, and performance work after launch, with a person to call when something breaks.
+
+## Notable projects
+
+- **Pest Master Houston** — pest control. Nine service-area pages, click-to-call on every screen, a booking form wired straight to the dispatcher, and a sub-second load time on 4G.
+- **Computer Hospital Houston** — data recovery. A trust-first site for a high-stakes purchase.
+- **Gawee Jewelers** — retail jewellery. A storefront with a gallery that stays fast on mobile data, plus an appointment flow routed to the store calendar.
+- **Job Tracker** — a dispatcher-facing web app that replaced three spreadsheets and a phone tag, with three user roles and automatic customer status pages.
+
+## How we work
+
+1. **Audit** — free, no obligation. We identify what is actually costing the client calls and traffic, and say so if a rebuild is unnecessary.
+2. **Scope and price** — one written number, fixed, unless the client changes the scope.
+3. **Design and build** — real designs and a live preview on the client's own phone, not a folder of screenshots.
+4. **Launch and grow** — monitoring, measurement, and continued improvement based on real visitor behaviour.
+
+## Pricing
+
+Marketing websites generally run between $199 and $499 depending on page count, custom work, and whether a booking system is required. Web applications are quoted individually. Hosting and support is a monthly plan. Full detail is on the pricing page.
+
+## Key facts
+
+- Location: Houston, Texas, United States
+- Email: info@etouchwebstudio.com
+- Website: https://etouchwebstudio.com/
+- Platform: hand-written HTML, CSS, and JavaScript, deployed to Cloudflare Pages and Workers
+- No page-builder plugins, no lock-in, domain and code belong to the client
+- The client buys the domain name themselves, in their own account; the package covers everything else
+- Domain price is not fixed - it varies by name, extension and registrar, so quote the actual current cost rather than a flat figure
+
+## Pages
+
+- [Home](https://etouchwebstudio.com/) — overview, services, projects, testimonials, FAQ
+- [Services](https://etouchwebstudio.com/services.html) — websites, web apps, rescue work, hosting
+- [Work](https://etouchwebstudio.com/work.html) — case studies with measured outcomes
+- [Pricing](https://etouchwebstudio.com/pricing.html) — package pricing and what is included
+- [About](https://etouchwebstudio.com/about.html) — the studio, its approach, and answers to common questions
+- [Contact](https://etouchwebstudio.com/contact.html) — free site audit request and contact details
+- [How to use this site](https://etouchwebstudio.com/help.html) — guidance for clients using the site tools

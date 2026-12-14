@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/assets/*",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/llms.txt",
+    "/favicon.ico",
+    "/index.html",
+    "/about.html",
+    "/contact.html",
+    "/help.html",
+    "/pricing.html",
+    "/services.html",
+    "/work.html",
+    "/404.html"
+  ],
+  "handlers": [
+    {
+      "action": "404",
+      "headers": {
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      }
+    }
+  ]
+}
