@@ -1,0 +1,19 @@
+name = "etouch-mailer"
+main = "src/index.js"
+compatibility_date = "2026-11-26"
+
+# Cloudflare Email Sending binding — the only free-tier path to send from a
+# Pages-hosted site. Pages Functions cannot hold this binding, so the Pages
+# app calls this Worker over a service binding instead.
+#
+# allowed_destination_addresses is pinned to the studio inbox. On the Free
+# plan Cloudflare Email Sending may only deliver to VERIFIED destination
+# addresses in the account — this keeps the contact form on the free path.
+#
+# `name` is the binding name the Worker reads as env.EMAIL.
+[[send_email]]
+name = "EMAIL"
+binding = "EMAIL"
+
+[vars]
+MAIL_FROM = "info@etouchwebstudio.com"

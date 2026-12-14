@@ -2,6 +2,11 @@
 *.toml
 .env
 
+# ...but the Worker's own config is NOT a secret - it holds the
+# send_email binding and the from-address. Without it the Worker cannot
+# be built, and the mailer fails to deploy.
+!mailer/wrangler.toml
+
 # the built output
 node_modules
 .wrangler
