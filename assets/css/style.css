@@ -1280,6 +1280,15 @@ body > *:not(.aura) { position: relative; z-index: 1; }
   line-height: 1;
 }
 .price__period { font-size: 14.5px; color: var(--text-mute); }
+.price__from {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 8px;
+}
 .price__for {
   font-size: 14.5px;
   color: var(--text-mute);
@@ -1304,6 +1313,42 @@ body > *:not(.aura) { position: relative; z-index: 1; }
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 0 4px rgba(18, 94, 224, .16);
+}
+
+/* the care plan - a monthly band under the packages */
+.careplan {
+  display: grid;
+  grid-template-columns: 1.1fr .6fr 1.2fr auto;
+  gap: 32px;
+  align-items: center;
+  margin-top: 20px;
+  padding: 30px 34px;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+}
+.careplan__what h3 { font-size: 19px; margin-bottom: 8px; }
+.careplan__what p { font-size: 13.5px; color: var(--text-mute); margin: 0; line-height: 1.55; }
+.careplan__what .eyebrow { margin-bottom: 10px; }
+.careplan__price { display: flex; align-items: baseline; gap: 8px; }
+.careplan__price .price__amount { font-size: 38px; }
+.careplan__list { list-style: none; padding: 0; margin: 0; }
+.careplan__list li {
+  font-size: 13px;
+  color: var(--text-soft);
+  padding: 4px 0 4px 22px;
+  position: relative;
+}
+.careplan__list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 /* ============================================================
@@ -1434,6 +1479,10 @@ footer ul a:hover { color: var(--white); }
 @media (max-width: 1000px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
   .work-grid, .pricing { grid-template-columns: 1fr 1fr; }
+  .careplan { grid-template-columns: 1fr 1fr; gap: 26px; }
+  .careplan__price { grid-column: 1; }
+  .careplan__list { grid-column: 1 / -1; }
+  .careplan .btn { grid-column: 1 / -1; justify-self: start; }
   .process { grid-template-columns: 1fr 1fr; }
   .quotes { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -1465,6 +1514,7 @@ footer ul a:hover { color: var(--white); }
   .nav-toggle { display: block; order: 3; flex: none; }
   .site-header .wrap > .btn { order: 2; margin-left: auto; flex: none; }
   .work-grid, .pricing, .process, .service-grid, .stats { grid-template-columns: 1fr; }
+  .careplan { grid-template-columns: 1fr; gap: 24px; padding: 26px 24px; }
   .hero__inner { padding: 76px 0 62px; }
   .footer__top .wrap { grid-template-columns: 1fr; gap: 32px; }
   .cta-band { padding: 48px 26px; }
