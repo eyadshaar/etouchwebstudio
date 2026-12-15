@@ -1280,6 +1280,16 @@ body > *:not(.aura) { position: relative; z-index: 1; }
   line-height: 1;
 }
 .price__period { font-size: 14.5px; color: var(--text-mute); }
+.price__note {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-mute);
+  padding: 12px 14px;
+  margin: 0 0 22px;
+  border-radius: var(--r-input);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .025);
+}
 .price__from {
   display: block;
   font-family: var(--font-mono);
